@@ -471,6 +471,25 @@ export async function fixIssue(id: string, issue: ApiIssue, userKey?: string | n
       issue.line,
     );
 
+    // SECURITY FIX (2026-11-29 audit): a patch that still trips its detector
+    // is NOT a fix. Revert it — disk and durable copy — and leave the issue
+    // open for a human to review, instead of persisting a bad patch and
+    // marking the issue "fixed".
+    if (!noLongerFlagged) {
+      await fs.writeFile(abs, source, "utf8");
+      await persistProjectFile(id, issue.fileName, source);
+      return {
+        outcome: {
+          ok: false,
+          issueId: issue.id,
+          verified: false,
+          message:
+            "Patch applied but re-scan still flags this line — the change was reverted so a human can review it.",
+          usedLLM,
+        },
+      };
+    }
+
     const updatedIssue: ApiIssue = {
       ...issue,
       status: "fixed",
@@ -485,10 +504,8 @@ export async function fixIssue(id: string, issue: ApiIssue, userKey?: string | n
         appliedToFile: issue.fileName,
         beforeLine: lineText,
         afterLine: replacement,
-        verified: noLongerFlagged,
-        message: noLongerFlagged
-          ? "Patch applied and the line no longer trips its detector."
-          : "Patch applied. Re-scan still flags this line — the fix may need a wider edit.",
+        verified: true,
+        message: "Patch applied and the line no longer trips its detector.",
         usedLLM,
       },
       updatedIssue,

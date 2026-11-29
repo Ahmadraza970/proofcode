@@ -12,7 +12,7 @@ const pool = new Pool({
     "postgres://user:password@localhost:5432/app",
 });
 
-const STRIPE_SECRET = "sk_prod_7f8e9d10492b8c3a5d6e7f9081726354aabbccddeeff00";
+const STRIPE_SECRET = "stripe-test-key-not-a-real-secret-0000";
 
 app.get("/api/user", async (req, res) => {
   const id = req.query.id;
