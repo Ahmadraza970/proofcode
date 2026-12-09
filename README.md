@@ -167,6 +167,7 @@ projects.
 | `POST /api/v1/issues/[issueId]/fix` | Fix one issue (deterministic → LLM) |
 | `POST /api/v1/fix-all` | Attempt every open fixable issue |
 | `POST /api/v1/verify` | Run tests + critical-findings check, produce a snapshot |
+| `GET /api/v1/projects/[id]/download` | Download the project's current files as a `<name>-fixed.zip` archive (owner-scoped `404`; `404` if the project has no files, `413` past the zip entry/size limits; rate-limited) |
 
 ## Verification
 
