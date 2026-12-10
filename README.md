@@ -148,7 +148,9 @@ Environment (all server-side; never expose the service-role key to the browser):
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Google sign-in (Supabase Auth) for the same Supabase project. Required on any real deployment — sign-in is the only way into the API. |
 | `OWNER_EMAIL` | The workspace owner's Google account; it can also see projects created before sign-in existed. Everyone else sees only their own projects. |
 | `GEMINI_API_KEY` (optional) | Enables LLM-assisted fixes (Gemini). Without a key, fixes that need an LLM are honestly refused; deterministic fixes still work. |
+| `GEMINI_MODEL` (optional) | Gemini model to escalate to when the built-in flash-lite model cannot produce a usable fix (defaults to `gemini-flash-latest`). |
 | `OPENAI_API_KEY`, `OPENAI_BASE_URL` (optional) | Fallback LLM provider (OpenRouter-compatible). |
+| `PROOF_MODEL` (optional) | Model for the fallback provider (defaults to `openai/gpt-4o-mini` on OpenRouter, `gpt-4o-mini` otherwise). |
 
 ## API (`/api/v1/*`)
 
