@@ -140,7 +140,7 @@ cp .env.example .env.local   # fill in your own values
 npm run dev                  # http://localhost:3000
 ```
 
-Environment (all server-side; never expose the service-role key to the browser):
+Environment (server-side unless marked public; never expose the service-role key to the browser):
 
 | Variable | Purpose |
 |---|---|
@@ -151,6 +151,9 @@ Environment (all server-side; never expose the service-role key to the browser):
 | `GEMINI_MODEL` (optional) | Gemini model to escalate to when the built-in flash-lite model cannot produce a usable fix (defaults to `gemini-flash-latest`). |
 | `OPENAI_API_KEY`, `OPENAI_BASE_URL` (optional) | Fallback LLM provider (OpenRouter-compatible). |
 | `PROOF_MODEL` (optional) | Model for the fallback provider (defaults to `openai/gpt-4o-mini` on OpenRouter, `gpt-4o-mini` otherwise). |
+| `NEXT_PUBLIC_API_URL` (optional, public) | Origin of a separately hosted analysis engine (e.g. frontend on Vercel, engine on Fly.io). Unset, the UI calls the API on its own origin. |
+| `SCRATCH_DIR` (optional) | Root directory for checked-out project workspaces. Defaults to a `proofcode` folder under the OS temp directory; point it at a persistent volume (as `fly.toml` does with `/data`) so workspaces survive restarts. |
+| `PROOFCODE_URL` (optional, e2e only) | Base URL `scripts/e2e-api.mjs` runs against. Defaults to `http://localhost:3000`; set it to run the suite against a deployed instance. |
 
 ## API (`/api/v1/*`)
 
