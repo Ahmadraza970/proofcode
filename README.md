@@ -218,6 +218,6 @@ Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4 ·
 
 <div align="center">
 
-Made by **Ahmad Raza** — Ahmad Digital Studio · [ahmadrazaa.me](https://ahmadrazaa.me)
+Made by **Ahmad Raza** — Freelancer at [Creatyve Digital — Website & SEO](https://creatyve.tech/) · [ahmadrazaa.me](https://ahmadrazaa.me)
 
 </div>
